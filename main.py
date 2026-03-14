@@ -29,13 +29,19 @@ def main(page: ft.Page):
         can_reveal_password=True,
         icon=ft.Icons.PASSWORD
     )
-          
-    submit = ft.Button(
+    
+    def submit(e):
+        if email.value != "" and passw.value != "":
+            page.clean()
+            page.add(inicio)
+    
+    btnSubmit = ft.Button(
         content=ft.Text(value="Submit", color=ft.Colors.WHITE),
         bgcolor=ft.Colors.BLUE,
-        margin=ft.Margin(top=25)
+        margin=ft.Margin(top=25),
+        on_click=lambda e: submit(e)
     )
-    
+
     textBtn= ft.TextButton(
         content="Text Button"
     )
@@ -58,8 +64,28 @@ def main(page: ft.Page):
             ),
             email,
             passw,
-            submit,
+            btnSubmit,
             textBtn
+        ],
+        horizontal_alignment=ft.CrossAxisAlignment.CENTER
+    )
+    
+    inicio = ft.Column(
+        controls=[
+            ft.Text(
+                value="Pagina de Inicio",
+                weight=ft.FontWeight.BOLD,
+                size=25,
+                bgcolor=ft.Colors.BLACK,
+                margin=ft.Margin(top=50, bottom=50)
+            ),
+            ft.Text(
+                value="Bienvenido",
+                weight=ft.FontWeight.BOLD,
+                size=25,
+                margin=ft.Margin(top=150, bottom=150)
+            ),
+            nav
         ],
         horizontal_alignment=ft.CrossAxisAlignment.CENTER
     )
@@ -76,12 +102,11 @@ def main(page: ft.Page):
             email,
             passw,
             cPassw,
-            submit,
             textBtn
         ],
         horizontal_alignment=ft.CrossAxisAlignment.CENTER
     )
     
-    page.add(registro)
+    page.add(inicio_sesion)
 
 ft.run(main)
